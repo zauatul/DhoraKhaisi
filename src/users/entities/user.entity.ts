@@ -59,7 +59,7 @@ export class User{
     @OneToMany(() => Report, (report) => report.user)
     reports: Report[];
 
-    @OneToMany(()=> Report, (report) => report.reviewedById)
+    @OneToMany(()=> Report, (report) => report.reviewedBy)
     reviewedReports: Report[];
 
     @OneToMany(() => BusinessResponse, (businessResponse) => businessResponse.respondedBy)

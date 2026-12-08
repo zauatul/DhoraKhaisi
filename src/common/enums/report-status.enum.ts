@@ -5,4 +5,5 @@ export enum ReportStatus {
   REJECTED = 'REJECTED',
   RESOLVED = 'RESOLVED',
   DISPUTED = 'DISPUTED',
+  WITHDRAWN = 'WITHDRAWN',
 }

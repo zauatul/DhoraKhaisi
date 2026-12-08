@@ -1,4 +1,4 @@
-import { Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Column, OneToMany, CreateDateColumn, UpdateDateColumn } from "typeorm";
+import { Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Column, OneToMany, CreateDateColumn, UpdateDateColumn, Index } from "typeorm";
 import { ReportCategory } from "../../categories/entities/report-category.entity.js";
 import { Business } from "../../businesses/entities/business.entity.js";
 import { ReportType } from "../../common/enums/report-type.enum.js";
@@ -22,6 +22,22 @@ export class Report {
 
     @Column({ type: 'text' })
     description: string;
+
+    // Moderator-approved public content
+
+    @Column({
+        type: 'varchar',
+        length: 200,
+        nullable: true,
+    })
+    publicTitle: string | null;
+
+    @Column({
+        type: 'text',
+        nullable: true,
+    })
+    publicDescription: string | null;
+
 
     @Column({
         type: 'enum',
@@ -64,6 +80,7 @@ export class Report {
     })
     status: ReportStatus;
 
+
     @Column({ type: 'timestamp', nullable: true })
     reviewedAt: Date | null;
 
@@ -71,6 +88,31 @@ export class Report {
     publishedAt: Date | null;
 
 
+    @Column({
+        type: 'timestamptz',
+        nullable: true,
+    })
+    resolvedAt: Date | null;
+
+    // Withdrawal information
+    // Withdrawal বলতে বোঝায়, যে User অভিযোগ submit করেছে, সে পরবর্তীতে সেই অভিযোগ প্রত্যাহার করতে চাচ্ছে।
+    @Column({
+        type: 'timestamptz',
+        nullable: true,
+    })
+    withdrawalRequestedAt: Date | null;
+
+    @Column({
+        type: 'text',
+        nullable: true,
+    })
+    withdrawalReason: string | null;
+
+    @Column({
+        type: 'timestamptz',
+        nullable: true,
+    })
+    withdrawnAt: Date | null;
 
     // Relationships
 
@@ -80,7 +122,7 @@ export class Report {
 
     @ManyToOne(() => User, (user) => user.reviewedReports, { nullable: true })
     @JoinColumn({ name: 'reviewedById' })
-    reviewedById: User | null;
+    reviewedBy: User | null;
 
     @ManyToOne(() => ReportCategory, (reportCategory) => reportCategory.reports, { nullable: false })
     @JoinColumn({ name: 'categoryId' })
