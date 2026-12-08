@@ -9,6 +9,7 @@ import { Evidence } from "../../evidence/entities/evidence.entity.js";
 import { BusinessResponse } from "../../responses/entities/business-response.entity.js";
 import { ReportStatusHistory } from "./report-status-history.entity.js";
 import { Dispute } from "../../disputes/entities/dispute.entity.js";
+import { ReportVisibility } from "../../common/enums/report-visibility.enum.js";
 
 
 @Entity('reports')
@@ -21,6 +22,13 @@ export class Report {
 
     @Column({ type: 'text' })
     description: string;
+
+    @Column({
+        type: 'enum',
+        enum: ReportVisibility,
+        default: ReportVisibility.PRIVATE,
+    })
+    visibility: ReportVisibility;
 
     @Column({
         type: 'enum',

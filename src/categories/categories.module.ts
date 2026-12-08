@@ -9,5 +9,6 @@ import { ReportCategory } from './entities/report-category.entity.js';
   imports: [TypeOrmModule.forFeature([BusinessCategory, ReportCategory])],
   controllers: [CategoriesController],
   providers: [CategoriesService],
+  exports: [CategoriesService],
 })
 export class CategoriesModule {}
