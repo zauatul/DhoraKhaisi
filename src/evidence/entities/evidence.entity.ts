@@ -1,4 +1,4 @@
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 import { EvidenceType } from "../../common/enums/evidence-type.enum.js";
 import { Report } from "../../reports/entities/report.entity.js";
 
@@ -31,4 +31,7 @@ export class Evidence {
     @ManyToOne(() => Report, (report) => report.evidences, { nullable: false })
     @JoinColumn()
     report: Report;
+
+    @CreateDateColumn()
+    createdAt: Date;
 }

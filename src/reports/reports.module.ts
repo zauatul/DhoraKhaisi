@@ -10,5 +10,6 @@ import { ReportStatusHistory } from './entities/report-status-history.entity.js'
 
   controllers: [ReportsController],
   providers: [ReportsService],
+  exports: [ReportsService]
 })
 export class ReportsModule {}
