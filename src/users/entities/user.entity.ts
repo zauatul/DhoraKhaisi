@@ -1,4 +1,4 @@
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { UserRole } from "../../common/enums/user-role.enum.js";
 import { Business } from "../../businesses/entities/business.entity.js";
 import { BusinessVerification } from "../../verification/entities/business-verification.entity.js";
@@ -42,6 +42,9 @@ export class User{
     @Column({ default: true })
     isActive: boolean;
 
+    @Column({ default: false })
+    isEmailVerified: boolean;
+
     // Relationships
 
     @OneToMany(()=> Business, (business) => business.owner)
@@ -70,6 +73,9 @@ export class User{
 
     @OneToMany(() => Dispute, (dispute) => dispute.resolvedBy)
     resolvedDisputes: Dispute[];
+
+    @CreateDateColumn()
+    createdAt: Date;
 
 
 

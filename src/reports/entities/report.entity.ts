@@ -80,7 +80,7 @@ export class Report {
 
     @ManyToOne(() => Business, (business) => business.reports, { nullable: false })
     @JoinColumn()
-    buisness: Business;
+    business: Business;
 
 
     @OneToMany(() => Evidence, (evidence) => evidence.report)

@@ -12,6 +12,9 @@ export class BusinessCategory {
 
     @Column({ type: 'text', nullable: true })
     description: string | null;
+    
+    @Column({ default: true })
+    isActive: boolean;
 
     // Relationships
 
