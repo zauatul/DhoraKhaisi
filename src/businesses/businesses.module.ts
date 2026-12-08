@@ -7,7 +7,7 @@ import { Report } from '../reports/entities/report.entity.js';
 import { CategoriesModule } from '../categories/categories.module.js';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Business, Report]), CategoriesModule],
+  imports: [TypeOrmModule.forFeature([Business, Report, ]), CategoriesModule],
   controllers: [BusinessesController],
   providers: [BusinessesService],
   exports: [BusinessesService]
